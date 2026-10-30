@@ -39,10 +39,10 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.49.0"
 
 [tool.splent.contract]
-description = "icons feature"
+description = "The icons every page draws: Lucide and brand logos from simple-icons, installed with npm, drawn by the server with icon()"
 
 [tool.splent.contract.provides]
-routes = ["/icons"]
+routes = ["/icons/svg"]
 blueprints = ["icons_bp"]
 models = []
 commands = []

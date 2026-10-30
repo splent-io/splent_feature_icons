@@ -1,0 +1,4 @@
+{# The script that swaps the <i data-feather> placeholders scripts write for
+   the <svg> the server draws (assets/js/scripts.js). #}
+<script src="{{ url_for('icons.assets', subfolder='dist', filename='icons.bundle.js') }}"
+        data-icons-url="{{ url_for('icons.svg') }}" defer></script>

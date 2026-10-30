@@ -1,32 +1,26 @@
 # splent_feature_icons
 
-The `icons` feature of a [SPLENT](https://splent.io) product line.
+The icons every page of a SPLENT product draws, from icon libraries installed with npm:
 
-A SPLENT feature is a Python package that a product composes with others:
-its models, routes, services, templates and hooks are registered when the
-product starts. What this feature provides and requires is listed in the
-`[tool.splent.contract]` section of `pyproject.toml`, which
-`splent feature:contract --write` keeps in sync with the source.
+- **Lucide** (`lucide-static`, ISC), the default set: about 2,000 icons, with the names Feather gave them as aliases.
+- **Brand logos** of `simple-icons` (CC0): GitHub, ORCID, Zenodo, GitLab and the others listed in `frontend/webpack.extra.js`.
 
-## Use it in a product
+The framework draws them on the server as inline SVG:
 
-```bash
-splent feature:add splent_feature_icons
+```jinja
+{{ icon("download") }}
+{{ icon("github", set="brands", label="GitHub") }}
+{{ icon("x", size=20, class_="me-1") }}
 ```
 
-## Develop
+An icon takes the colour of the text around it and is hidden from assistive technology unless it has a `label`.
+
+Markup that a script builds after the page loaded can write `<i data-feather="name">`: the feature's script swaps it for the same `<svg>`, asking `/icons/svg` for the names it has not drawn yet.
+
+## Build
 
 ```bash
-splent feature:test splent_feature_icons
-splent feature:contract splent_feature_icons
+splent feature:compile icons
 ```
 
-## Release
-
-```bash
-splent feature:release splent_feature_icons --dry-run --bump patch
-splent feature:release splent_feature_icons
-```
-
-The first command rehearses the release and changes nothing. The second
-publishes it to the git forge and to PyPI, and a PyPI version is permanent.
+writes `assets/dist/icons/lucide.json` and `assets/dist/icons/brands.json`, which the feature registers at start.

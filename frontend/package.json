@@ -6,11 +6,23 @@
     "node": "^24.22.1",
     "npm": "^11.19.1"
   },
-  "dependencies": {},
+  "dependencies": {
+    "lucide-static": "1.65.0",
+    "simple-icons": "16.36.0"
+  },
   "splent": {
     "schema": 1,
     "entries": {
       "icons": "./js/scripts.js"
+    },
+    "provides": {
+      "icons": {
+        "kind": "icons",
+        "set": "feather",
+        "global": "feather",
+        "version": "1.65.0",
+        "from": "lucide-static"
+      }
     }
   }
 }
