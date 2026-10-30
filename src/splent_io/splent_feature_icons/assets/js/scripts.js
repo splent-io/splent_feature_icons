@@ -4,8 +4,9 @@
 // each name asked once per page.
 //
 // The server draws every icon of a template itself, so a page whose scripts
-// add none asks for nothing. window.feather.replace() stays for the scripts
-// that call it after building markup: it draws what is waiting.
+// add none asks for nothing. feather's two calls stay for the scripts written
+// for it: window.feather.replace() draws what is waiting, and
+// window.feather.icons[name].toSvg() gives markup that is drawn once placed.
 
 const SELECTOR = 'i[data-feather], i[data-icon]';
 const ICONS_URL = document.currentScript?.dataset.iconsUrl || '/icons/svg';
@@ -73,7 +74,27 @@ function schedule() {
     setTimeout(draw, 0);
 }
 
-window.feather = { replace: schedule };
+// feather.icons[name].toSvg(attributes), which scripts call to build markup:
+// a placeholder with those attributes, swapped as soon as it is in the page.
+const escapeAttribute = (value) => String(value)
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function placeholder(name, attributes = {}) {
+    const kept = Object.entries(attributes)
+        .filter(([key]) => ['class', 'width', 'height', 'aria-label', 'id'].includes(key))
+        .map(([key, value]) => ` ${key}="${escapeAttribute(value)}"`)
+        .join('');
+    return `<i data-feather="${escapeAttribute(name)}"${kept}></i>`;
+}
+
+const icons = new Proxy({}, {
+    get: (_target, name) => (typeof name === 'string'
+        ? { name, toSvg: (attributes) => placeholder(name, attributes) }
+        : undefined),
+    has: () => true,
+});
+
+window.feather = { replace: schedule, icons };
 
 new MutationObserver((records) => {
     if (records.some((record) => [...record.addedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE))) {
