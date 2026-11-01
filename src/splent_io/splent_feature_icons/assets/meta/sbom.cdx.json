@@ -1,0 +1,94 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:6286df97-6e89-466d-8d1d-2a84aa708306",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-01T12:58:00+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "splent_cli",
+          "version": "1.50.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:pypi/splent_feature_icons@0.1.0",
+      "name": "splent_feature_icons",
+      "version": "0.1.0",
+      "purl": "pkg:pypi/splent_feature_icons@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lucide-static@1.65.0",
+      "name": "lucide-static",
+      "version": "1.65.0",
+      "purl": "pkg:npm/lucide-static@1.65.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/simple-icons@16.36.0",
+      "name": "simple-icons",
+      "version": "16.36.0",
+      "purl": "pkg:npm/simple-icons@16.36.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC0-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/webpack@5.112.2",
+      "name": "webpack",
+      "version": "5.112.2",
+      "purl": "pkg:npm/webpack@5.112.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "toolchain"
+        }
+      ]
+    }
+  ]
+}

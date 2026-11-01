@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "feature": "splent_feature_icons",
+  "mode": "production",
+  "entries": {
+    "icons": {
+      "type": "classic",
+      "js": [
+        "icons.bundle.js"
+      ],
+      "css": []
+    }
+  },
+  "files": {
+    "icons.bundle.js": {
+      "size": 1917,
+      "sha256": "73f2203b4098e98c20574a5ec63dd62769fa21508ef618e8e35455e707ef185b",
+      "sha384": "8K2js/Ogfr7yFoETwmDDs6AKelLEfhXVK472Kde6h0jFHxrewqP1IodXxsyDaA49"
+    },
+    "icons/brands.json": {
+      "size": 41013,
+      "sha256": "c1b1630fcee0a6a82190aee362a5bc0e21ebc287cef8acd565ac553860cd2359",
+      "sha384": "rX20GxNr8VXER0LlrnoMrLMRVv4Q7IlREnYzefzexd3mXRYvq5YTSzPQ+OLsuwpO"
+    },
+    "icons/lucide.json": {
+      "size": 475594,
+      "sha256": "13ba46d58e204b6a6b49d543f6ef567cef9c641939bc53e7458e82d550ead437",
+      "sha384": "T1I5PP03/wGuH8xZ+WN7SIqYcV1kKBphLdyfrbYk9PKxgPHwkVIVgTYvLBmpU2Te"
+    }
+  },
+  "bundled": [
+    {
+      "name": "lucide-static",
+      "version": "1.65.0",
+      "license": "ISC",
+      "origin": "feature"
+    },
+    {
+      "name": "simple-icons",
+      "version": "16.36.0",
+      "license": "CC0-1.0",
+      "origin": "feature"
+    },
+    {
+      "name": "webpack",
+      "version": "5.112.2",
+      "license": "MIT",
+      "origin": "toolchain"
+    }
+  ],
+  "peers": {},
+  "shell": {},
+  "provides": {
+    "icons": {
+      "kind": "icons",
+      "set": "feather",
+      "global": "feather",
+      "version": "1.65.0",
+      "from": "lucide-static"
+    }
+  },
+  "consumes": {},
+  "csp": {},
+  "globals": {},
+  "toolchain": {
+    "image": "splent-frontend:2512a81640b5a8ea",
+    "context": "2512a81640b5a8ea1c02ca5c7235e885155c374d80ab86a3b338b6f268a9bf8b",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "webpack": "5.112.2"
+  },
+  "lock_sha256": "337860d78e4a9f8915c521587c4044a6d726c577682fdb97cac50b4c73e91aea"
+}

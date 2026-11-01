@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_icons"
-version = "0.0.1"
+version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -41,22 +41,39 @@ cli_version = "1.49.0"
 
 [tool.splent.contract]
 description = "The icons every page draws: Lucide and brand logos from simple-icons, installed with npm, drawn by the server with icon()"
+archetype = "light"
 
 [tool.splent.contract.provides]
-routes = ["/icons/svg"]
+routes     = ["/icons/svg"]
 blueprints = ["icons_bp"]
-models = []
-commands = []
+models     = []
+commands   = []
+hooks      = ["layout.scripts"]
+services   = []
+signals    = []
+translations = []
+docker     = []
 
 [tool.splent.contract.requires]
 features = []
 env_vars = []
+signals  = []
 
 [tool.splent.contract.extensible]
-services = []
-templates = []
-models = []
-hooks = []
-routes = false
+services  = []
+templates = ["hooks/icons_scripts.html"]
+models    = []
+hooks     = ["layout.scripts"]
+routes    = true
+
+[tool.splent.contract.frontend]
+entries  = ["icons"]
+peers    = {}
+shell    = {}
+provides = { "icons" = { "kind" = "icons", "set" = "feather", "global" = "feather", "version" = "1.65.0", "from" = "lucide-static" } }
+consumes = {}
+csp      = {}
+bundled  = { "lucide-static" = "1.65.0 ISC", "simple-icons" = "16.36.0 CC0-1.0", "webpack" = "5.112.2 MIT" }
+manifest_sha256 = "256862469b5668238f6c46765a6f2feca95adf28afe05fe8031950693ca04a7a"
 
 [tool.splent.config]
