@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_icons"
-version = "0.1.0"
+version = "0.1.1"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -74,6 +74,6 @@ provides = { "icons" = { "kind" = "icons", "set" = "feather", "global" = "feathe
 consumes = {}
 csp      = {}
 bundled  = { "lucide-static" = "1.65.0 ISC", "simple-icons" = "16.36.0 CC0-1.0", "webpack" = "5.112.2 MIT" }
-manifest_sha256 = "256862469b5668238f6c46765a6f2feca95adf28afe05fe8031950693ca04a7a"
+manifest_sha256 = "c6e8520f43523d793a2a3b820dfcbfd0dcb66558743cb95ce6f336157e9c45c5"
 
 [tool.splent.config]
